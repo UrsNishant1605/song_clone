@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundWave – Your Music Universe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --bg: #0a0a0f;
+            --surface: #12121a;
+            --card: #1a1a28;
+            --border: #2a2a40;
+            --accent: #ff3d6b;
+            --accent2: #7c3aed;
+            --accent3: #00d4aa;
+            --accent4: #f59e0b;
+            --text: #f0f0ff;
+            --muted: #8080a0;
+            --gradient: linear-gradient(135deg, #ff3d6b, #7c3aed);
+            --gradient2: linear-gradient(135deg, #00d4aa, #7c3aed);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        /* SCROLLBAR */
+        
+         ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+         ::-webkit-scrollbar-track {
+            background: var(--surface);
+        }
+        
+         ::-webkit-scrollbar-thumb {
+            background: var(--accent2);
+            border-radius: 3px;
+        }
+        /* SIDEBAR */
+        
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            width: 240px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            padding: 24px 0;
+        }
+        
+        .logo {
+            padding: 0 24px 32px;
+            font-family: 'Syne', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .logo span {
+            font-size: 0.7rem;
+            display: block;
+            color: var(--muted);
+            -webkit-text-fill-color: var(--muted);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            letter-spacing: 3px;
+        }
+        
+        .nav-section {
+            padding: 0 12px;
+            margin-bottom: 8px;
+        }
+        
+        .nav-label {
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            color: var(--muted);
+            padding: 0 12px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--muted);
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+        
+        .nav-item:hover,
+        .nav-item.active {
+            background: var(--card);
+            color: var(--text);
+        }
+        
+        .nav-item.active {
+            color: var(--accent);
+        }
+        
+        .nav-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+        
+        .sidebar-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 16px 24px;
+        }
+        /* MAIN */
+        
+        .main {
+            margin-left: 240px;
+            margin-bottom: 90px;
+        }
+        /* TOPBAR */
+        
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 32px;
+        }
+        
+        .search-wrap {
+            flex: 1;
+            max-width: 480px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 10px 20px;
+            transition: border-color 0.2s;
+        }
+        
+        .search-wrap:focus-within {
+            border-color: var(--accent);
+        }
+        
+        .search-wrap input {
+            background: none;
+            border: none;
+            outline: none;
+            color: var(--text);
+            font-size: 0.9rem;
+            font-family: 'DM Sans', sans-serif;
+            width: 100%;
+        }
+        
+        .search-wrap input::placeholder {
+            color: var(--muted);
+        }
+        
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-left: auto;
+        }
+        
+        .btn-primary {
+            background: var(--gradient);
+            color: #fff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+        
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: scale(1.03);
+        }
+        
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--gradient2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        /* CONTENT */
+        
+        .content {
+            padding: 32px;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        
+        .see-all {
+            color: var(--muted);
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .see-all:hover {
+            color: var(--accent);
+        }
+        /* HERO BANNER */
+        
+        .hero {
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #1a0a2e, #0d1a3a, #0a1f0a);
+            position: relative;
+            min-height: 260px;
+            display: flex;
+            align-items: center;
+            padding: 40px;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 70% 50%, rgba(255, 61, 107, 0.3) 0%, transparent 60%), radial-gradient(ellipse at 30% 80%, rgba(124, 58, 237, 0.3) 0%, transparent 60%);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 61, 107, 0.2);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        
+        .hero h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 12px;
+        }
+        
+        .hero h1 span {
+            background: var(--gradient);
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            color: var(--muted);
+            max-width: 400px;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+        
+        .hero-btns {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--text);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+        
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .hero-visual {
+            position: absolute;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            gap: 12px;
+        }
+        
+        .hero-disc {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: spin 8s linear infinite;
+            box-shadow: 0 0 40px rgba(255, 61, 107, 0.4);
+        }
+        
+        .hero-disc::after {
+            content: '';
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--bg);
+        }
+        
+        @keyframes spin {
+            to {
+                transform: translateY(-50%) rotate(360deg);
+            }
+        }
+        /* CATEGORY PILLS */
+        
+        .category-pills {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+        
+        .pill {
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--muted);
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .pill:hover,
+        .pill.active {
+            color: #fff;
+            border-color: transparent;
+        }
+        
+        .pill.active {
+            background: var(--gradient);
+        }
+        
+        .pill:hover:not(.active) {
+            border-color: var(--accent);
+            color: var(--text);
+        }
+        /* SONG CARDS GRID */
+        
+        .songs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 16px;
+        }
+        
+        .song-card {
+            background: var(--card);
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.25s;
+            border: 1px solid transparent;
+            text-decoration: none;
+            color: var(--text);
+            display: block;
+        }
+        
+        .song-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            box-shadow: 0 12px 40px rgba(255, 61, 107, 0.2);
+        }
+        
+        .song-card-img {
+            width: 100%;
+            aspect-ratio: 1;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--accent2), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        
+        .song-card-img .play-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        
+        .song-card:hover .play-overlay {
+            opacity: 1;
+        }
+        
+        .play-btn-circle {
+            width: 48px;
+            height: 48px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: transform 0.2s;
+        }
+        
+        .song-card:hover .play-btn-circle {
+            transform: scale(1.1);
+        }
+        
+        .song-card-info {
+            padding: 12px;
+        }
+        
+        .song-card-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 4px;
+        }
+        
+        .song-card-artist {
+            color: var(--muted);
+            font-size: 0.8rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        /* FEATURED ROW */
+        
+        .featured-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+        
+        .featured-card {
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            min-height: 140px;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            text-decoration: none;
+            color: var(--text);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        
+        .featured-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        .featured-card .emoji-bg {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3.5rem;
+            opacity: 0.8;
+        }
+        
+        .featured-card .f-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .featured-card .f-count {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.7);
+            position: relative;
+            z-index: 2;
+        }
+        /* ARTIST CARDS */
+        
+        .artists-row {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+        
+        .artists-row::-webkit-scrollbar {
+            height: 4px;
+        }
+        
+        .artist-card {
+            flex-shrink: 0;
+            width: 150px;
+            text-align: center;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text);
+            transition: transform 0.2s;
+        }
+        
+        .artist-card:hover {
+            transform: translateY(-4px);
+        }
+        
+        .artist-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            border: 3px solid transparent;
+            transition: border-color 0.2s;
+            background-size: cover;
+        }
+        
+        .artist-card:hover .artist-avatar {
+            border-color: var(--accent);
+        }
+        
+        .artist-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+        }
+        
+        .artist-genre {
+            color: var(--muted);
+            font-size: 0.75rem;
+        }
+        /* LANGUAGE SECTION */
+        
+        .lang-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 12px;
+        }
+        
+        .lang-card {
+            border-radius: 14px;
+            padding: 20px 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        
+        .lang-card:hover {
+            transform: scale(1.04);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            border-color: transparent;
+        }
+        
+        .lang-flag {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+        
+        .lang-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+        }
+        
+        .lang-count {
+            color: var(--muted);
+            font-size: 0.75rem;
+        }
+        /* NOW PLAYING BAR */
+        
+        .player-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 88px;
+            background: rgba(18, 18, 26, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            gap: 16px;
+        }
+        
+        .player-track {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 260px;
+            min-width: 0;
+        }
+        
+        .player-thumb {
+            width: 52px;
+            height: 52px;
+            border-radius: 10px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+        
+        .player-track-info {
+            min-width: 0;
+        }
+        
+        .player-track-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .player-track-artist {
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+        
+        .player-controls {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .player-btns {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .ctrl-btn {
+            background: none;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: color 0.2s;
+            padding: 4px;
+        }
+        
+        .ctrl-btn:hover {
+            color: var(--text);
+        }
+        
+        .play-pause {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--text);
+            border: none;
+            color: var(--bg);
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s, background 0.2s;
+        }
+        
+        .play-pause:hover {
+            transform: scale(1.08);
+            background: var(--accent);
+            color: #fff;
+        }
+        
+        .progress-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            max-width: 480px;
+        }
+        
+        .progress-time {
+            color: var(--muted);
+            font-size: 0.75rem;
+            min-width: 36px;
+            text-align: right;
+        }
+        
+        .progress-bar {
+            flex: 1;
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 2px;
+            width: 35%;
+            transition: width 0.5s;
+        }
+        
+        .player-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 200px;
+            justify-content: flex-end;
+        }
+        
+        .vol-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .vol-bar {
+            width: 80px;
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            cursor: pointer;
+        }
+        
+        .vol-fill {
+            height: 100%;
+            background: var(--accent3);
+            border-radius: 2px;
+            width: 70%;
+        }
+        /* TOAST */
+        
+        #toast {
+            position: fixed;
+            bottom: 110px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--card);
+            border: 1px solid var(--accent);
+            color: var(--text);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 999;
+            pointer-events: none;
+        }
+        
+        #toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        /* RESPONSIVE */
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 60px;
+            }
+            .logo,
+            .nav-item span,
+            .nav-label,
+            .sidebar-divider {
+                display: none;
+            }
+            .main {
+                margin-left: 60px;
+            }
+            .hero-visual {
+                display: none;
+            }
+            .topbar {
+                padding: 12px 16px;
+            }
+            .content {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">SoundWave<span>MUSIC</span></div>
+        <div class="nav-section">
+            <div class="nav-label">Menu</div>
+            <a href="index.html" class="nav-item active">
+                <span class="nav-icon">🏠</span><span>Home</span>
+            </a>
+            <a href="search.html" class="nav-item">
+                <span class="nav-icon">🔍</span><span>Search</span>
+            </a>
+            <a href="library.html" class="nav-item">
+                <span class="nav-icon">📚</span><span>Library</span>
+            </a>
+        </div>
+        <div class="sidebar-divider"></div>
+        <div class="nav-section">
+            <div class="nav-label">Discover</div>
+            <a href="category.html?cat=trending" class="nav-item">
+                <span class="nav-icon">🔥</span><span>Trending</span>
+            </a>
+            <a href="category.html?cat=new" class="nav-item">
+                <span class="nav-icon">✨</span><span>New Releases</span>
+            </a>
+            <a href="artists.html" class="nav-item">
+                <span class="nav-icon">🎤</span><span>Artists</span>
+            </a>
+            <a href="languages.html" class="nav-item">
+                <span class="nav-icon">🌐</span><span>Languages</span>
+            </a>
+            <a href="category.html?cat=charts" class="nav-item">
+                <span class="nav-icon">📊</span><span>Charts</span>
+            </a>
+        </div>
+        <div class="sidebar-divider"></div>
+        <div class="nav-section">
+            <div class="nav-label">Your Playlists</div>
+            <a href="playlist.html?id=favorites" class="nav-item">
+                <span class="nav-icon">❤️</span><span>Liked Songs</span>
+            </a>
+            <a href="playlist.html?id=recent" class="nav-item">
+                <span class="nav-icon">🕒</span><span>Recently Played</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+        <div class="topbar">
+            <div class="search-wrap" onclick="window.location='search.html'" style="cursor:pointer;">
+                <span>🔍</span>
+                <input type="text" placeholder="Search songs, artists, albums..." id="homeSearch" onfocus="window.location='search.html'" readonly>
+            </div>
+            <div class="topbar-right">
+                <a href="category.html?cat=new" class="btn-primary" style="text-decoration:none;">New Releases</a>
+                <div class="avatar">SW</div>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- HERO -->
+            <div class="hero">
+                <div class="hero-content">
+                    <div class="hero-badge">🎧 Now Trending</div>
+                    <h1>Feel the <span>BEAT</span><br>of Every Moment</h1>
+                    <p>Millions of songs, curated playlists & artists from every language & genre — all in one place.</p>
+                    <div class="hero-btns">
+                        <a href="category.html?cat=trending" class="btn-primary">Explore Trending</a>
+                        <a href="search.html" class="btn-ghost">Search Music</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-disc"></div>
+                </div>
+            </div>
+
+            <!-- CATEGORY PILLS -->
+            <div class="category-pills">
+                <a href="index.html" class="pill active">All</a>
+                <a href="category.html?cat=pop" class="pill">🎵 Pop</a>
+                <a href="category.html?cat=hiphop" class="pill">🎤 Hip-Hop</a>
+                <a href="category.html?cat=bollywood" class="pill">🎬 Bollywood</a>
+                <a href="category.html?cat=rock" class="pill">🎸 Rock</a>
+                <a href="category.html?cat=electronic" class="pill">🎛️ Electronic</a>
+                <a href="category.html?cat=classical" class="pill">🎻 Classical</a>
+                <a href="category.html?cat=jazz" class="pill">🎷 Jazz</a>
+                <a href="category.html?cat=punjabi" class="pill">🥁 Punjabi</a>
+                <a href="category.html?cat=devotional" class="pill">🪔 Devotional</a>
+            </div>
+
+            <!-- FEATURED PLAYLISTS -->
+            <div class="section-header">
+                <div class="section-title">Featured Playlists</div>
+                <a href="library.html" class="see-all">See all →</a>
+            </div>
+            <div class="featured-row" style="margin-bottom:40px;">
+                <a href="playlist.html?id=hottest" class="featured-card" style="background:linear-gradient(135deg,#ff3d6b,#ff8c42);">
+                    <div class="emoji-bg">🔥</div>
+                    <div>
+                        <div class="f-title">Hottest Right Now</div>
+                        <div class="f-count">50 songs</div>
+                    </div>
+                </a>
+                <a href="playlist.html?id=chill" class="featured-card" style="background:linear-gradient(135deg,#7c3aed,#2563eb);">
+                    <div class="emoji-bg">🌙</div>
+                    <div>
+                        <div class="f-title">Late Night Vibes</div>
+                        <div class="f-count">38 songs</div>
+                    </div>
+                </a>
+                <a href="playlist.html?id=workout" class="featured-card" style="background:linear-gradient(135deg,#00d4aa,#0ea5e9);">
+                    <div class="emoji-bg">💪</div>
+                    <div>
+                        <div class="f-title">Workout Beats</div>
+                        <div class="f-count">45 songs</div>
+                    </div>
+                </a>
+                <a href="playlist.html?id=bollywood" class="featured-card" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">
+                    <div class="emoji-bg">🎬</div>
+                    <div>
+                        <div class="f-title">Bollywood Hits</div>
+                        <div class="f-count">60 songs</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- TRENDING SONGS -->
+            <div class="section-header">
+                <div class="section-title">🔥 Trending Songs</div>
+                <a href="category.html?cat=trending" class="see-all">See all →</a>
+            </div>
+            <div class="songs-grid" id="trendingGrid"></div>
+
+            <!-- TOP ARTISTS -->
+            <div class="section-header" style="margin-top:40px;">
+                <div class="section-title">🎤 Top Artists</div>
+                <a href="artists.html" class="see-all">See all →</a>
+            </div>
+            <div class="artists-row" id="artistsRow"></div>
+
+            <!-- BY LANGUAGE -->
+            <div class="section-header" style="margin-top:40px;">
+                <div class="section-title">🌐 Browse by Language</div>
+                <a href="languages.html" class="see-all">See all →</a>
+            </div>
+            <div class="lang-grid" id="langGrid"></div>
+
+            <!-- NEW RELEASES -->
+            <div class="section-header" style="margin-top:40px;">
+                <div class="section-title">✨ New Releases</div>
+                <a href="category.html?cat=new" class="see-all">See all →</a>
+            </div>
+            <div class="songs-grid" id="newGrid"></div>
+        </div>
+    </main>
+
+    <!-- PLAYER BAR -->
+    <div class="player-bar">
+        <div class="player-track">
+            <div class="player-thumb" id="playerThumb">🎵</div>
+            <div class="player-track-info">
+                <div class="player-track-name" id="playerName">Select a song</div>
+                <div class="player-track-artist" id="playerArtist">—</div>
+            </div>
+        </div>
+        <div class="player-controls">
+            <div class="player-btns">
+                <button class="ctrl-btn" onclick="prevSong()">⏮️</button>
+                <button class="ctrl-btn" onclick="shuffleSong()">🔀</button>
+                <button class="play-pause" id="playPauseBtn" onclick="togglePlay()">▶</button>
+                <button class="ctrl-btn" onclick="repeatSong()">🔁</button>
+                <button class="ctrl-btn" onclick="nextSong()">⏭️</button>
+            </div>
+            <div class="progress-wrap">
+                <span class="progress-time" id="currentTime">0:00</span>
+                <div class="progress-bar" onclick="seekTo(event, this)">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="progress-time" id="totalTime">3:30</span>
+            </div>
+        </div>
+        <div class="player-right">
+            <div class="vol-wrap">
+                <span>🔊</span>
+                <div class="vol-bar">
+                    <div class="vol-fill" id="volFill"></div>
+                </div>
+            </div>
+            <button class="ctrl-btn" onclick="toggleLike()">🤍</button>
+        </div>
+    </div>
+
+    <div id="toast">🎵 Now playing!</div>
+
+    <script>
+        const songs = [{
+            id: 1,
+            title: "Blinding Lights",
+            artist: "The Weeknd",
+            genre: "pop",
+            lang: "English",
+            emoji: "🌟",
+            color: "linear-gradient(135deg,#ff6b6b,#ffa500)",
+            duration: "3:22"
+        }, {
+            id: 2,
+            title: "Levitating",
+            artist: "Dua Lipa",
+            genre: "pop",
+            lang: "English",
+            emoji: "💫",
+            color: "linear-gradient(135deg,#a855f7,#3b82f6)",
+            duration: "3:23"
+        }, {
+            id: 3,
+            title: "Kesariya",
+            artist: "Arijit Singh",
+            genre: "bollywood",
+            lang: "Hindi",
+            emoji: "🌸",
+            color: "linear-gradient(135deg,#f59e0b,#ef4444)",
+            duration: "4:28"
+        }, {
+            id: 4,
+            title: "Calm Down",
+            artist: "Rema",
+            genre: "afrobeats",
+            lang: "English",
+            emoji: "🌊",
+            color: "linear-gradient(135deg,#00d4aa,#0ea5e9)",
+            duration: "3:35"
+        }, {
+            id: 5,
+            title: "Unstoppable",
+            artist: "Sia",
+            genre: "pop",
+            lang: "English",
+            emoji: "⚡",
+            color: "linear-gradient(135deg,#f59e0b,#84cc16)",
+            duration: "3:41"
+        }, {
+            id: 6,
+            title: "Tere Bina",
+            artist: "AR Rahman",
+            genre: "bollywood",
+            lang: "Hindi",
+            emoji: "🎻",
+            color: "linear-gradient(135deg,#ec4899,#8b5cf6)",
+            duration: "5:12"
+        }, {
+            id: 7,
+            title: "Peaches",
+            artist: "Justin Bieber",
+            genre: "pop",
+            lang: "English",
+            emoji: "🍑",
+            color: "linear-gradient(135deg,#fb923c,#f43f5e)",
+            duration: "3:18"
+        }, {
+            id: 8,
+            title: "Dynamite",
+            artist: "BTS",
+            genre: "kpop",
+            lang: "Korean",
+            emoji: "💥",
+            color: "linear-gradient(135deg,#7c3aed,#db2777)",
+            duration: "3:19"
+        }, {
+            id: 9,
+            title: "Softly",
+            artist: "Karan Aujla",
+            genre: "punjabi",
+            lang: "Punjabi",
+            emoji: "🥁",
+            color: "linear-gradient(135deg,#d97706,#dc2626)",
+            duration: "3:47"
+        }, {
+            id: 10,
+            title: "Save Your Tears",
+            artist: "The Weeknd",
+            genre: "pop",
+            lang: "English",
+            emoji: "😢",
+            color: "linear-gradient(135deg,#6366f1,#a855f7)",
+            duration: "3:35"
+        }, {
+            id: 11,
+            title: "Raataan Lambiyan",
+            artist: "Jubin Nautiyal",
+            genre: "bollywood",
+            lang: "Hindi",
+            emoji: "🌙",
+            color: "linear-gradient(135deg,#1d4ed8,#7c3aed)",
+            duration: "3:57"
+        }, {
+            id: 12,
+            title: "Shape of You",
+            artist: "Ed Sheeran",
+            genre: "pop",
+            lang: "English",
+            emoji: "❤️",
+            color: "linear-gradient(135deg,#ef4444,#f97316)",
+            duration: "3:53"
+        }];
+
+        const newSongs = [{
+            id: 13,
+            title: "Flowers",
+            artist: "Miley Cyrus",
+            genre: "pop",
+            lang: "English",
+            emoji: "🌺",
+            color: "linear-gradient(135deg,#10b981,#3b82f6)",
+            duration: "3:20"
+        }, {
+            id: 14,
+            title: "As It Was",
+            artist: "Harry Styles",
+            genre: "pop",
+            lang: "English",
+            emoji: "🎸",
+            color: "linear-gradient(135deg,#f472b6,#fb923c)",
+            duration: "2:47"
+        }, {
+            id: 15,
+            title: "Pasoori",
+            artist: "Ali Sethi",
+            genre: "indie",
+            lang: "Urdu",
+            emoji: "🌹",
+            color: "linear-gradient(135deg,#8b5cf6,#ec4899)",
+            duration: "3:50"
+        }, {
+            id: 16,
+            title: "Heeriye",
+            artist: "Jasleen Royal",
+            genre: "bollywood",
+            lang: "Hindi",
+            emoji: "💖",
+            color: "linear-gradient(135deg,#f59e0b,#10b981)",
+            duration: "3:29"
+        }, {
+            id: 17,
+            title: "Anti-Hero",
+            artist: "Taylor Swift",
+            genre: "pop",
+            lang: "English",
+            emoji: "🦸",
+            color: "linear-gradient(135deg,#475569,#7c3aed)",
+            duration: "3:20"
+        }, {
+            id: 18,
+            title: "Jungle",
+            artist: "Drake",
+            genre: "hiphop",
+            lang: "English",
+            emoji: "🌴",
+            color: "linear-gradient(135deg,#065f46,#d97706)",
+            duration: "3:44"
+        }];
+
+        const artists = [{
+            name: "Arijit Singh",
+            genre: "Bollywood",
+            emoji: "🎙️",
+            color: "linear-gradient(135deg,#f59e0b,#ef4444)"
+        }, {
+            name: "The Weeknd",
+            genre: "R&B / Pop",
+            emoji: "🌙",
+            color: "linear-gradient(135deg,#7c3aed,#ec4899)"
+        }, {
+            name: "Dua Lipa",
+            genre: "Pop / Dance",
+            emoji: "💃",
+            color: "linear-gradient(135deg,#3b82f6,#a855f7)"
+        }, {
+            name: "AR Rahman",
+            genre: "Film / Classical",
+            emoji: "🎼",
+            color: "linear-gradient(135deg,#10b981,#0ea5e9)"
+        }, {
+            name: "BTS",
+            genre: "K-Pop",
+            emoji: "✨",
+            color: "linear-gradient(135deg,#6366f1,#db2777)"
+        }, {
+            name: "Ed Sheeran",
+            genre: "Pop / Folk",
+            emoji: "🎸",
+            color: "linear-gradient(135deg,#f97316,#ef4444)"
+        }, {
+            name: "Karan Aujla",
+            genre: "Punjabi",
+            emoji: "🥁",
+            color: "linear-gradient(135deg,#d97706,#b45309)"
+        }, {
+            name: "Taylor Swift",
+            genre: "Pop / Country",
+            emoji: "🌟",
+            color: "linear-gradient(135deg,#ec4899,#f43f5e)"
+        }];
+
+        const languages = [{
+            name: "Hindi",
+            count: "2.4M songs",
+            flag: "🇮🇳",
+            color: "linear-gradient(135deg,#ef4444,#f97316)"
+        }, {
+            name: "English",
+            count: "5.1M songs",
+            flag: "🇬🇧",
+            color: "linear-gradient(135deg,#3b82f6,#6366f1)"
+        }, {
+            name: "Punjabi",
+            count: "820K songs",
+            flag: "🟡",
+            color: "linear-gradient(135deg,#d97706,#84cc16)"
+        }, {
+            name: "Tamil",
+            count: "1.2M songs",
+            flag: "🔴",
+            color: "linear-gradient(135deg,#dc2626,#7c3aed)"
+        }, {
+            name: "Telugu",
+            count: "1.1M songs",
+            flag: "🟢",
+            color: "linear-gradient(135deg,#16a34a,#0ea5e9)"
+        }, {
+            name: "Korean",
+            count: "680K songs",
+            flag: "🇰🇷",
+            color: "linear-gradient(135deg,#7c3aed,#db2777)"
+        }, {
+            name: "Spanish",
+            count: "1.8M songs",
+            flag: "🇪🇸",
+            color: "linear-gradient(135deg,#ef4444,#f59e0b)"
+        }, {
+            name: "Urdu",
+            count: "430K songs",
+            flag: "🌙",
+            color: "linear-gradient(135deg,#8b5cf6,#ec4899)"
+        }];
+
+        let isPlaying = false;
+        let progress = 35;
+        let currentSong = null;
+        let progressInterval;
+
+        function renderSongs(arr, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = arr.map(s => `
+    <a href="song.html?id=${s.id}" class="song-card" onclick="playSong(event, ${s.id}, '${s.title}', '${s.artist}', '${s.emoji}')">
+      <div class="song-card-img" style="background:${s.color}">
+        <span style="font-size:3rem">${s.emoji}</span>
+        <div class="play-overlay"><div class="play-btn-circle">▶</div></div>
+      </div>
+      <div class="song-card-info">
+        <div class="song-card-title">${s.title}</div>
+        <div class="song-card-artist">${s.artist} · ${s.lang}</div>
+      </div>
+    </a>
+  `).join('');
+        }
+
+        function renderArtists() {
+            const container = document.getElementById('artistsRow');
+            if (!container) return;
+            container.innerHTML = artists.map(a => `
+    <a href="artists.html?artist=${encodeURIComponent(a.name)}" class="artist-card">
+      <div class="artist-avatar" style="background:${a.color}">
+        <span>${a.emoji}</span>
+      </div>
+      <div class="artist-name">${a.name}</div>
+      <div class="artist-genre">${a.genre}</div>
+    </a>
+  `).join('');
+        }
+
+        function renderLanguages() {
+            const container = document.getElementById('langGrid');
+            if (!container) return;
+            container.innerHTML = languages.map(l => `
+    <a href="languages.html?lang=${encodeURIComponent(l.name)}" class="lang-card" style="background:${l.color};">
+      <div class="lang-flag">${l.flag}</div>
+      <div class="lang-name">${l.name}</div>
+      <div class="lang-count">${l.count}</div>
+    </a>
+  `).join('');
+        }
+
+        function playSong(e, id, title, artist, emoji) {
+            // Allow navigation but also update player
+            document.getElementById('playerName').textContent = title;
+            document.getElementById('playerArtist').textContent = artist;
+            document.getElementById('playerThumb').textContent = emoji;
+            isPlaying = true;
+            document.getElementById('playPauseBtn').textContent = '⏸';
+            startProgress();
+            showToast('🎵 Now playing: ' + title);
+        }
+
+        function togglePlay() {
+            isPlaying = !isPlaying;
+            document.getElementById('playPauseBtn').textContent = isPlaying ? '⏸' : '▶';
+            if (isPlaying) startProgress();
+            else clearInterval(progressInterval);
+        }
+
+        function startProgress() {
+            clearInterval(progressInterval);
+            progressInterval = setInterval(() => {
+                progress = (progress + 0.3) % 100;
+                document.getElementById('progressFill').style.width = progress + '%';
+                const total = 210;
+                const cur = Math.floor(total * progress / 100);
+                document.getElementById('currentTime').textContent = Math.floor(cur / 60) + ':' + (cur % 60).toString().padStart(2, '0');
+                document.getElementById('totalTime').textContent = '3:30';
+            }, 500);
+        }
+
+        function nextSong() {
+            showToast('⏭ Next song');
+            progress = 0;
+        }
+
+        function prevSong() {
+            showToast('⏮ Previous song');
+            progress = 0;
+        }
+
+        function shuffleSong() {
+            showToast('🔀 Shuffle on');
+        }
+
+        function repeatSong() {
+            showToast('🔁 Repeat on');
+        }
+
+        function seekTo(e, bar) {
+            const rect = bar.getBoundingClientRect();
+            progress = ((e.clientX - rect.left) / rect.width) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        let liked = false;
+
+        function toggleLike() {
+            liked = !liked;
+            document.querySelectorAll('.ctrl-btn').forEach(b => {
+                if (b.textContent.includes('🤍') || b.textContent.includes('❤️')) b.textContent = liked ? '❤️' : '🤍';
+            });
+            showToast(liked ? '❤️ Added to Liked Songs' : '🤍 Removed from Liked Songs');
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2500);
+        }
+
+        renderSongs(songs.slice(0, 8), 'trendingGrid');
+        renderSongs(newSongs, 'newGrid');
+        renderArtists();
+        renderLanguages();
+    </script>
+</body>
+
+</html>
